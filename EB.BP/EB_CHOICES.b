@@ -166,7 +166,7 @@ MAIN$:
             JUSTS<1,1,A>=JUST
         END
         IF JUST EQ 'L#0' THEN JUSTS<1,1,A>=''; JUST=''
-        IF JUST NE '' AND NOT(FIRST.VAL) THEN FIRST.VAL=A
+        IF JUST NE '' AND NOT(FIRST.VAL) THEN FIRST.VAL=ATTRS<1,1,A>
         IF COL.HDS NE '' THEN
             IF JUST NE '' THEN
                 JUST.LEN=LEN(1 JUST)
@@ -360,7 +360,7 @@ MAIN$:
     SUB.CODES<2>='1X'
     FIRST.VAL=0
     FOR A=1 TO NBR.ATTRS UNTIL FIRST.VAL
-        IF JUSTS<1,1,A> NE '' THEN FIRST.VAL=A
+        IF JUSTS<1,1,A> NE '' THEN FIRST.VAL=ATTRS<1,1,A>
     NEXT A
     IF NBR.VALS LT DEPTH THEN DEPTH=NBR.VALS+(COL.HDS NE '')
     DEPTH += (auto_complete NE 0)
