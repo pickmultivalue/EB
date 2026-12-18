@@ -128,9 +128,9 @@ FINDHEAD: !
     CALL EB_SEARCH
     I=INDROW+ROW
     CHECK.LINE=REC<I>
-    IF CHECK.LINE NE m.H THEN I--
+    IF CHECK.LINE[1, LEN(m.H)] NE m.H THEN I--
     CHECK.LINE=REC<I>
-    IF CHECK.LINE EQ m.H THEN
+    IF CHECK.LINE[1, LEN(m.H)] EQ m.H THEN
         INDROW = I+1
         ROW = 1
         PSSTR = m.Z
